@@ -1,0 +1,13 @@
+.venv/
+work/
+.git/
+__pycache__/
+*.vault
+*.key
+*.token
+.pytest_cache/
+maplanding.txt
+docs/
+tests/
+scripts/
+deploy/

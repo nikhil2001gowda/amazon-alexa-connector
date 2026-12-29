@@ -1,0 +1,14 @@
+.venv/
+work/
+__pycache__/
+*.vault
+*.pickle
+*.cookies
+.env
+*.token
+*.key
+build/
+dist/
+*.egg-info/
+maplanding.txt
+*.log

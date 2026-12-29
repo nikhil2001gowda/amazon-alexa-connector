@@ -1,0 +1,24 @@
+[Unit]
+Description=Echo Home Control localhost API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Edit before use: create the echoctl user (or change User), install
+# the project at /opt/echo-home-control, and ensure work/ is writable
+# by that user. Login must be done as that user / with that state dir.
+User=echoctl
+WorkingDirectory=/opt/echo-home-control
+Environment=ECHO_HOME_CONTROL_STATE=/opt/echo-home-control/work
+ExecStart=/opt/echo-home-control/.venv/bin/echoctl serve --host 127.0.0.1 --port 8765
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/echo-home-control/work
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

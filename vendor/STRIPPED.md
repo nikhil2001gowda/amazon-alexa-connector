@@ -1,0 +1,147 @@
+# Stripped upstream
+
+alexapy 1.41.0, Apache-2.0. Upstream authors: Keaton Taylor and
+Alan Tse (see vendor/LICENSE-alexapy). This is a modified,
+stripped vendor copy; changes are listed below. Folder-only:
+no runtime link to or dependence on the upstream developer. Removed modules: alexaproxy, alexawebsocket, alexahttp2 (not copied). Removed AlexaAPI methods matching dangerous/unneeded patterns:
+
+- _alarm_request
+- _appliance_group_lock
+- _appliance_group_uri
+- _are_endpoint_ids
+- _create_list_items_request
+- _customer_history_headers
+- _device_group_mutation
+- _endpoint_mutation
+- _get_calendar_event
+- _get_calendar_pages
+- _history_next_token
+- _is_usable_history_activity
+- _list_aggregates
+- _list_domain
+- _list_id
+- _list_item_projection
+- _list_json
+- _list_locale
+- _list_name
+- _list_record_response
+- _list_retail_domain
+- _list_version
+- _multiroom_group_request
+- _normalize_history_record
+- _request_customer_history_page
+- _should_skip_notifications
+- _update_appliance_group
+- _valid_list_record
+- add_list_item
+- clear_history
+- create_alarm
+- create_appliance_group
+- create_device_group_gql
+- create_list_items
+- create_multiroom_music_group
+- delete_appliance_group
+- delete_device_group_gql
+- delete_list_item
+- delete_multiroom_music_group
+- delete_notification
+- disable_alarm
+- disable_child_mode
+- disconnect_bluetooth
+- discover_appliances
+- enable_alarm
+- enable_child_mode
+- find_wake_word
+- forget_endpoint
+- forward
+- get_appliance_groups
+- get_ascending_alarm_states
+- get_authentication
+- get_available_wake_words
+- get_bluetooth
+- get_calendar_accounts
+- get_calendar_event
+- get_calendar_events
+- get_calendar_schedule
+- get_child_mode
+- get_child_profiles
+- get_customer_history_page
+- get_customer_history_records
+- get_default_notification_sound
+- get_device_child
+- get_device_groups_gql
+- get_device_preferences
+- get_device_setting
+- get_entity_state
+- get_entity_state_gql
+- get_equalizer
+- get_guard_state
+- get_last_device_serial
+- get_list_item
+- get_list_items
+- get_list_items_page
+- get_multiroom_grouping_devices
+- get_multiroom_music_groups
+- get_multiroom_spaces
+- get_network_details
+- get_notification_sounds
+- get_notification_states
+- get_notifications
+- get_personality_styles
+- get_skills
+- get_state
+- get_wake_words
+- get_wifi_details
+- is_calendar_schedule_update
+- next
+- parse_list_change
+- parse_list_changes
+- parse_notification_changes
+- pause
+- pause_timer
+- play
+- play_music
+- play_sound
+- previous
+- rename_appliance_group
+- rename_device
+- rename_device_group_gql
+- repeat
+- rewind
+- run_skill
+- send_dropin_notification
+- send_mobilepush
+- set_appliance_group_members
+- set_ascending_alarm
+- set_bluetooth
+- set_default_notification_sound
+- set_device_group_members_gql
+- set_device_setting
+- set_dnd_state
+- set_endpoint_enabled
+- set_endpoint_friendly_name
+- set_equalizer
+- set_guard_state
+- set_light_state
+- set_light_state_gql
+- set_media
+- set_notification_volume
+- set_notifications
+- set_personality_style
+- set_wake_word
+- shuffle
+- skip_next_alarm
+- static_set_guard_state
+- supports_child_profiles
+- update_alarm
+- update_list_item
+
+- get_activities
+- get_devices_gql / _graphql_request
+- get_lists / get_list / create_list / update_list / delete_list
+- get_timers / resume_timer / cancel_timer
+- get_dnd_state
+- set_background
+- force_logout / ping
+
+Kept: devices, automations list, run_routine, TTS, announcement, volume, stop, sequence internals, and the upstream login/session code needed for browser enrollment. That login code still contains upstream password/TOTP paths; Echo Home Control never asks for or uses a password. Wrapper allowlist is the only supported entry point; importing vendor internals directly bypasses its guards.
